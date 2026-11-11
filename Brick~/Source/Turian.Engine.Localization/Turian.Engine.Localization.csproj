@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Version>1.0.0</Version>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <RootNamespace>Turian.Engine.Localization</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Turian.Localization.Tests"/>
+    </ItemGroup>
+
+    <!-- Internal libraries -->
+    <ItemGroup>
+        <ProjectReference Include="$(TurianDir)Turian/Engine/Core/Turian.Engine.Core.csproj"/>
+    </ItemGroup>
+
+    <!-- `LocalizationLocalPath` (Turian's Directory.Build.local.props) selects a local checkout over the published packages -->
+    <ItemGroup>
+        <ProjectReference Include="$(LocalizationLocalPath)/Localization/Localization.csproj" Condition="'$(LocalizationLocalPath)' != ''"/>
+        <ProjectReference Include="$(LocalizationLocalPath)/Localization.Data.Locales/Localization.Data.Locales.csproj" Condition="'$(LocalizationLocalPath)' != ''"/>
+        <PackageReference Include="MASS4.Localization" Version="6.0.1" Condition="'$(LocalizationLocalPath)' == ''"/>
+        <PackageReference Include="MASS4.Localization.Data.Locales" Version="6.0.1" Condition="'$(LocalizationLocalPath)' == ''"/>
+    </ItemGroup>
+
+    <!-- The brick ships its assembly prebuilt in Brick~/Precast/lib; games and the editor load it from there. -->
+    <Target Name="PrecastRuntimeAssemblies" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BrickDir)Brick~/Precast/lib"/>
+    </Target>
+
+    <ItemGroup>
+        <Compile Include="../../../Runtime/**/*.cs" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,39 @@
+{
+  "id": "org.mass4.turian.localization",
+  "version": "1.0.0",
+  "displayName": "Localization",
+  "description": "Project string tables (.l10n.json or XLIFF 2.x), localization settings and the game's locale service.",
+  "author": "MASS4",
+  "license": "MPL-2.0",
+  "categories": ["turian:localization"],
+  "keywords": ["localization", "translation", "xliff", "l10n"],
+  "presentation": {
+    "images": [
+      { "path": "cover.png", "caption": "Localization: Project string tables and locale service" },
+      { "path": "screenshot-1.png", "caption": "Assets panel with per-locale tables and LocalizationSettings open in the Inspector: default and startup locale, available locales, fallback preset" },
+      { "path": "screenshot-2.png", "caption": "Game tab in Play Mode after switching the language to Português (Brasil): menu text read from the pt-BR table" }
+    ]
+  },
+  "nuget": {
+    "MASS4.Localization": "6.0.1",
+    "MASS4.Localization.Abstractions": "6.0.1",
+    "MASS4.Localization.Data.Locales": "6.0.1"
+  },
+  "roles": {
+    "source": "Brick~/Source",
+    "tests": "Brick~/Tests",
+    "precast": "Brick~/Precast",
+    "bake": "Brick~/Bake"
+  },
+  "exclude": [
+    "Brick~/Tests",
+    ".github",
+    ".gitignore",
+    ".local",
+    ".script-*.py",
+    ".script-*.cs",
+    ".script-*.sh",
+    ".script-*.ps1"
+  ],
+  "bake": "auto"
+}

@@ -1,0 +1,9 @@
+global using System;
+global using System.Collections.Generic;
+global using System.IO;
+global using System.Text.Json;
+global using System.Xml;
+global using MASS4.Localization;
+global using Turian.Editor.Core;
+global using Turian.Engine.Core;
+global using Turian.Engine.Localization;
