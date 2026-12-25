@@ -1,6 +1,6 @@
 {
   "id": "org.mass4.turian.localization",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "Localization",
   "description": "Project string tables (.l10n.json or XLIFF 2.x), localization settings and the game's locale service.",
   "author": "MASS4",
