@@ -35,6 +35,21 @@ var seen = locale.Generation;
 locale.LocaleChanged += newLocale => Refresh(); // or redraw retained text when Generation differs from seen
 ```
 
+## UI text
+
+With this brick installed, text in `.ui` documents is translated without game code (needs a UI brick that calls the engine's `ITextLocalizer`):
+
+- A text with an explicit key is looked up by that key; without one, the authored text is the key, so write it in English and add it to each table as `"key": "Play"`.
+- A missing entry shows the authored text, or the key when no text was authored. A locale change applies on the next frame.
+- No arguments are passed: argument and plural blocks (`{0}`, `{count, plural, ...}`) show as written. Format those in code with `LocaleService.Format` and bind the result.
+
+Code can resolve the same service:
+
+```csharp
+var ui = services.GetRequiredService<ITextLocalizer>();
+var label = ui.Localize("menu.play", "Play"); // or ui.Localize(null, "Play")
+```
+
 ## XLIFF
 
 The brick reads XLIFF 2.0, 2.1 and 2.2 and writes 2.2 (`StringTableXliff`); XLIFF 1.2 is not supported and fails the import. CSV (`StringTableCsv`) is available for exchange too. Each `unit` is one entry:

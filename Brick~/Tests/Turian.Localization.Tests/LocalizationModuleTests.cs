@@ -24,6 +24,40 @@ public sealed class LocalizationModuleTests
         Assert.Equal("Jogar", locale.Translate("play"));
     }
 
+    /// <summary>UI text is looked up by key or by its source text, and follows the active locale.</summary>
+    [Fact]
+    public void ConfigureServices_LocalizesUiTextByKeyOrSource()
+    {
+        using var catalog = new TableCatalog();
+        catalog.Add("fr.l10n.json", """
+            {"locale":"fr","entries":[
+            {"key":"menu.play","source":"Play","translation":"Jouer"},
+            {"key":"Quit","source":"Quit","translation":"Quitter"},
+            {"key":"OK","source":"OK","translation":"OK"},
+            {"key":"items","source":"{count, plural, one {# item} other {# items}}",
+            "translation":"{count, plural, one {# objet} other {# objets}}"}]}
+            """);
+        var services = new ServiceCollection().AddSingleton(catalog.Database);
+        new LocalizationModule().ConfigureServices(services);
+        using var provider = services.BuildServiceProvider();
+        var text = provider.GetRequiredService<ITextLocalizer>();
+
+        Assert.Equal("Quit", text.Localize(null, "Quit"));
+        Assert.True(provider.GetRequiredService<ILocaleContext>().SetLocale("fr"));
+
+        Assert.Equal("Jouer", text.Localize("menu.play", "Start"));
+        Assert.Equal("Quitter", text.Localize(null, "Quit"));
+        Assert.Equal("Quitter", text.Localize("", "Quit"));
+        Assert.Equal("OK", text.Localize("OK", "Okay"));
+        Assert.Equal("Start", text.Localize("menu.unknown", "Start"));
+        Assert.Equal("menu.unknown", text.Localize("menu.unknown", null));
+        Assert.Equal("1234", text.Localize(null, "1234"));
+        Assert.Equal("{broken", text.Localize(null, "{broken"));
+        Assert.Equal("{count, plural, one {# objet} other {# objets}}", text.Localize("items", null));
+        Assert.Equal(string.Empty, text.Localize(null, null));
+        Assert.Equal(" ", text.Localize(null, " "));
+    }
+
     /// <summary>A host that supplies neither settings nor a catalog still gets an English service.</summary>
     [Fact]
     public void ConfigureServices_ToleratesAMissingCatalog()

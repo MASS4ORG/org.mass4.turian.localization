@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0]
+
+- Added: `ITextLocalizer` for UI text
+
 ## [1.0.0]
 
 - Added: first release.
